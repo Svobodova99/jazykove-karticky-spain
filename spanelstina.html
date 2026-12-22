@@ -1,12 +1,5 @@
-<!doctype html>
-<html lang="cs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<!doctype html><html lang="cs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Španělské kartičky</title>
-
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600&display=swap">
 <style>
 /* layout: jeden sloupec, dvě záložky (Slovíčka, Časování), velká kartička uprostřed, přidávání vlastních sad dole */
@@ -40,6 +33,15 @@ button.face{color:var(--fg)}
 .ex>*{display:block}
 .ex .exes{font-weight:600}
 .ex .excs{color:var(--muted);font-size:.92rem}
+.ex .pr{margin-top:4px;font-size:.92rem;color:var(--muted)}
+.pr b{color:var(--fg);font-weight:700}
+.prsec{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.prsec h2{font-size:1.15rem;margin:14px 0 2px}
+.prrule{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.prrule .rt{font-weight:700}
+.prrule .rd{color:var(--muted);font-size:.95rem;margin-bottom:6px}
+.prrule .row button{font-weight:400;text-align:left}
+.prrule .row button span{display:block;font-size:.85rem;color:var(--muted)}
 .ex .note{margin-top:6px;background:var(--warm);border-radius:8px;padding:4px 10px;font-size:.85rem;color:var(--fg)}
 .opts{display:grid;gap:8px}
 .opts button{text-align:left}
@@ -104,6 +106,10 @@ textarea,#name,#file{width:100%}
 #lf button{display:flex;align-items:center;justify-content:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
 .dot.l3{background:var(--grl)}.dot.l2{background:var(--orl)}.dot.l1{background:var(--rdl)}
+#cheer{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:50;max-width:min(92vw,440px);background:var(--accent);color:var(--on);border-radius:14px;padding:10px 18px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .35s ease;pointer-events:none}
+#cheer.on{transform:translate(-50%,0)}
+#cheer b{display:block;font:800 1.15rem/1.2 var(--display)}
+#cheer span{font-size:.9rem;opacity:.9}
 
 .authbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
 .authbox .row input{flex:1 1 180px}
@@ -114,19 +120,18 @@ textarea,#name,#file{width:100%}
 .back:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
 <main>
 <a class="back" href="./">← Jazykové kartičky</a>
 <h1><span>¡Vamos!</span> Slovíčka</h1>
 <div id="auth" class="authbox"></div>
-<div class="row" role="tablist" aria-label="Část stránky"><button role="tab" id="t-words" aria-selected="true">Slovíčka</button><button role="tab" id="t-conj" aria-selected="false">Časování</button><button role="tab" id="t-list" aria-selected="false">Seznam</button><button role="tab" id="t-stats" aria-selected="false">Pokrok</button></div>
+<div class="row" role="tablist" aria-label="Část stránky"><button role="tab" id="t-words" aria-selected="true">Slovíčka</button><button role="tab" id="t-conj" aria-selected="false">Časování</button><button role="tab" id="t-pron" aria-selected="false">Výslovnost</button><button role="tab" id="t-list" aria-selected="false">Seznam</button><button role="tab" id="t-stats" aria-selected="false">Pokrok</button></div>
 <div class="row" id="vbar" hidden><select id="voiceSel" aria-label="Hlas"></select><button id="slow" aria-pressed="false">Pomalu</button></div>
 <div id="vhint" class="hint" hidden>Ve tvém zařízení chybí hlas se španělskou výslovností ze Španělska. Na iPhonu ho přidáš v Nastavení → Zpřístupnění → Mluvený obsah → Hlasy → Španělština (Španělsko).</div>
 
 <section id="p-words" class="panel" role="tabpanel" aria-labelledby="t-words">
 <div class="row" id="sess"><button data-s="daily">Denní cíl</button><button data-s="free">Volné procvičování</button></div>
 <label class="hint" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Cíl za den <input id="goal" type="number" min="1" max="100" inputmode="numeric" style="width:84px"> slovíček. Nejdřív chyby z minula (nejvýš polovina), zbytek nová slovíčka.</label>
+<label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cheerOn" style="width:20px;height:20px"> Povzbuzující hlášky při procvičování</label>
 <div id="sync" class="hint" role="status">Pokroky se zatím ukládají jen v tomto zařízení.</div>
 <div class="row"><select id="deck" aria-label="Sada slovíček"></select><select id="dir" aria-label="Směr zkoušení"><option value="cs" selected>česky → španělsky</option><option value="es">španělsky → česky</option></select></div>
 <div class="row" id="modes"><button data-m="cards">Kartičky</button><button data-m="quiz">Výběr</button><button data-m="write">Psaní</button></div>
@@ -163,6 +168,11 @@ textarea,#name,#file{width:100%}
 <p class="hint" id="since"></p>
 </section>
 
+<section id="p-pron" class="panel" role="tabpanel" aria-labelledby="t-pron" hidden>
+<p class="hint">Jak se španělština čte jinak než čeština. Výslovnost je česky přepsaná, VELKÁ písmena jsou přízvučná slabika a θ čti jako anglické th ve slově „think“. Klepnutím na slovíčko ho uslyšíš. Výslovnost najdeš i u každé kartičky po otočení a v Seznamu.</p>
+<div id="prules"></div>
+</section>
+
 <section id="p-conj" class="panel" role="tabpanel" aria-labelledby="t-conj" hidden>
 <div class="row"><select id="vfilter" aria-label="Která slovesa"></select></div>
 <div class="row" id="cmodes"><button data-c="table">Tabulka</button><button data-c="full">Test: celé časování</button><button data-c="one">Rychlý test: jeden tvar</button></div>
@@ -172,6 +182,7 @@ textarea,#name,#file{width:100%}
 <p class="hint">Přítomný čas. Slovesa ze seznamu lekcí 1 až 10, zvratná mají zájmeno (me, te, se…). U zvratných stačí napsat i bez zájmena.</p>
 </section>
 </main>
+<div id="cheer" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>
@@ -251,8 +262,8 @@ const clean=t=>t.toLowerCase().replace(/\(.*?\)/g,'').replace(/[¿?¡!.]/g,'').r
 const plain=t=>clean(t).normalize('NFD').replace(/[̀-ͯ]/g,'');
 
 /* ---------- záložky ---------- */
-function tab(n){for(const k of ['words','conj','list','stats']){$('p-'+k).hidden=k!==n;$('t-'+k).setAttribute('aria-selected',k===n)}if(n==='list')renderList();if(n==='stats')renderStats();if(canSpeak)speechSynthesis.cancel()}
-$('t-words').onclick=()=>tab('words');$('t-conj').onclick=()=>tab('conj');$('t-list').onclick=()=>tab('list');$('t-stats').onclick=()=>tab('stats');
+function tab(n){for(const k of ['words','conj','pron','list','stats']){$('p-'+k).hidden=k!==n;$('t-'+k).setAttribute('aria-selected',k===n)}if(n==='list')renderList();if(n==='stats')renderStats();if(n==='pron')renderPron();if(canSpeak)speechSynthesis.cancel()}
+$('t-words').onclick=()=>tab('words');$('t-conj').onclick=()=>tab('conj');$('t-list').onclick=()=>tab('list');$('t-stats').onclick=()=>tab('stats');$('t-pron').onclick=()=>tab('pron');
 
 /* ---------- slovíčka ---------- */
 let mode='cards',queue=[],missed=[],i=0,good=0,session='daily';
@@ -305,7 +316,7 @@ function renderList(){
  lshown=items.filter(x=>(lfilter==='all'||x.lv===lfilter)&&(!q||plainN(x.w[0]).includes(q)||plainN(x.w[1]).includes(q)));
  const f=document.createDocumentFragment();
  for(const {w,lv} of lshown){const r=el('div',null,'lrow'+(lv?' l'+lv:''));r.append(el('div',w[0],'es'),el('div',w[1],'cs'));
-  const x=w[2]||{},sub=el('div',null,'sub');if(x.l)sub.append(el('span','Lekce '+x.l));if(x.note)sub.append(el('span','Ověř: '+x.note,'lnote'));if(sub.childNodes.length)r.append(sub);f.append(r)}
+  const x=w[2]||{},sub=el('div',null,'sub');if(x.pr)sub.append(prEl('span',x.pr));if(x.l)sub.append(el('span','Lekce '+x.l));if(x.note)sub.append(el('span','Ověř: '+x.note,'lnote'));if(sub.childNodes.length)r.append(sub);f.append(r)}
  $('list').replaceChildren(f);if(!lshown.length)$('list').append(el('div','Nic tu není.','hint'));
  $('lgo').textContent='Procvičit '+(lshown.length===items.length?'celou sadu':'tyto')+' ('+lshown.length+')';$('lgo').disabled=!lshown.length}
 $('ldeck').onchange=renderList;$('lq').oninput=renderList;
@@ -316,12 +327,42 @@ const q=w=>$('dir').value==='es'?w[0]:w[1];
 const a=w=>$('dir').value==='es'?w[1]:w[0];
 function sayButtons(w){const r=el('div',null,'row');if(!canSpeak)return r;const b=el('button','Přehrát slovo');b.onclick=()=>speak(w[0]);r.append(b);
  if(w[2]&&w[2].ex){const c=el('button','Přehrát větu');c.onclick=()=>speak(w[2].ex);r.append(c)}return r}
+/* výslovnost: velká písmena = přízvučná slabika, zvýrazní se tučně */
+function prEl(tag,p){const e=el(tag,null,'pr');e.append('Výslovnost: [');for(const part of p.split(/((?:[A-ZÁ-ŽΘ]|θ(?=[A-ZÁ-Ž]))[A-ZÁ-ŽΘθ]*)/)){if(!part)continue;if(part!==part.toLowerCase())e.append(el('b',part));else e.append(part)}e.append(']');return e}
+const PRULES=[["Přízvuk a čárka",[["Slovo končí na samohlásku, -n nebo -s","přízvuk na předposlední slabice",[["moneda","mo-NE-da"],["joven","CHO-ben"],["lunes","LU-nes"]]],["Slovo končí na jinou souhlásku","přízvuk na poslední slabice",[["hablar","a-BLAR"],["reloj","rre-LOCH"],["pared","pa-RED"]]],["Čárka nad samohláskou","přízvuk je přesně tam, kde je čárka",[["lápiz","LA-piθ"],["cajón","ka-CHON"],["sábado","SA-ba-do"]]],["Čárka neznamená délku","španělské samohlásky jsou vždycky krátké, á je krátké a",[["atún","a-TUN"],["jamón","cha-MON"],["así","a-SI"]]]]],["Písmena, která se čtou jinak než česky",[["j","čte se jako ch",[["jugar","chu-GAR"],["mujer","mu-CHER"],["ojo","O-cho"]]],["g + e / i","čte se jako ch",[["girar","chi-RAR"],["gimnasio","chim-NA-sjo"],["geografía","che-o-gra-FI-a"]]],["g + a / o / u","čte se jako g",[["gafas","GA-fas"],["gordo","GOR-do"],["gustar","gus-TAR"]]],["gue / gui","u se nečte: ge, gi",[["seguir","se-GIR"],["guión","gjon"]]],["c + e / i","čte se jako θ (anglické th v „think“)",[["cenar","θe-NAR"],["cocina","ko-θI-na"],["cerveza","θer-BE-θa"]]],["c + a / o / u","čte se jako k",[["cama","KA-ma"],["costa","KOS-ta"],["cuaderno","kua-DER-no"]]],["z","vždycky θ (anglické th), nikdy české z",[["zapatillas","θa-pa-TY-jas"],["azúcar","a-θU-kar"],["arroz","a-RROθ"]]],["qu + e / i","čte se jako k, u se nečte",[["queso","KE-so"],["química","KI-mi-ka"],["quedar","ke-DAR"]]],["h","nečte se vůbec",[["hablar","a-BLAR"],["helado","e-LA-do"],["hora","O-ra"]]],["ll","čte se jako j",[["llamarse","ja-MAR-se"],["pollo","PO-jo"],["castillo","kas-TY-jo"]]],["y","před samohláskou j, samotné nebo na konci i",[["ayudar","a-ju-DAR"],["yogur","jo-GUR"],["hay que","aj ke"]]],["ñ","čte se jako ň",[["baño","BA-ňo"],["otoño","o-TO-ňo"],["compañero","kom-pa-ŇE-ro"]]],["ch","čte se jako č",[["leche","LE-če"],["chorizo","čo-RI-θo"],["anoche","a-NO-če"]]],["v","čte se jako b",[["vivir","bi-BIR"],["verano","be-RA-no"],["vino (tinto)","BI-no"]]],["s","vždycky ostré s, nikdy z",[["casa de campo","KA-sa de KAM-po"],["pasear","pa-se-AR"],["usar","u-SAR"]]],["x","čte se jako ks",[["explicar","eks-pli-KAR"],["exposición","eks-po-si-θJON"]]]]],["Na co si dát pozor",[["r na začátku, po n, l, s a rr","silně vibrující rr",[["revista","rre-BIS-ta"],["arroba","a-RRO-ba"],["carrera","ka-RRE-ra"]]],["r uprostřed slova","jedno krátké r",[["caro","KA-ro"],["pelo","PE-lo"],["primavera","pri-ma-BE-ra"]]],["ti, di, ni","čte se tvrdě jako ty, dy, ny, ne ťi, ďi, ňi",[["tío","TY-o"],["dinero","dy-NE-ro"],["ninguno","nyn-GU-no"]]],["i před samohláskou","splyne do j: ie = je, ia = ja",[["viejo","BJE-cho"],["tiendas","TJEN-das"],["nieto","NJE-to"]]],["ai, ei, oi, ay, ey","čte se aj, ej, oj",[["bailar","baj-LAR"],["peine","PEJ-ne"],["aceite de oliva","a-θEJ-te de o-LI-ba"]]],["ue, ua","u se čte, krátce a dohromady",[["luego","LUE-go"],["cuando","KUAN-do"],["huevo","UE-bo"]]]]]];
+function renderPron(){const box=$('prules');if(box.childNodes.length)return;
+ for(const [sec,rs] of PRULES){const s=el('div',null,'prsec');s.append(el('h2',sec));
+  for(const [t,dsc,ex] of rs){const r=el('div',null,'prrule');r.append(el('div',t,'rt'),el('div',dsc,'rd'));const row=el('div',null,'row');
+   for(const [w,p] of ex){const b=el('button',w);b.type='button';b.append(prEl('span',p));b.onclick=()=>speak(w.replace(/\s*\(.*?\)/g,''));row.append(b)}
+   r.append(row);s.append(r)}
+  box.append(s)}}
 function exBox(w,tag){const x=w[2];if(!x)return null;const b=el(tag,null,'ex');
  if(x.ex){b.append(el(tag,x.ex,'exes'),el(tag,x.exCs,'excs'))}
  if(x.l)b.append(el(tag,'Lekce '+x.l,'hint'));
+ if(x.pr)b.append(prEl(tag,x.pr));
  if(x.note)b.append(el(tag,'Ověř: '+x.note,'note'));
  return b.childNodes.length?b:null}
-function answer(ok,w){if(ok)good++;else missed.push(w);record(w,ok)}
+/* povzbuzující hlášky: španělsky s českým překladem, vybírají se střídavě, aby se neopakovaly */
+const CHEERS={
+ s3:[['¡Genial, sigue así!','Skvělé, jen tak dál!'],['¡Eres increíble!','Jsi úžasná!'],['¡Estupendo!','Báječné!'],['¡Qué bien lo haces!','Jde ti to skvěle!']],
+ s5:[['¡Estás en racha!','Jedeš!'],['¡Cinco seguidas, increíble!','Pět v řadě, neuvěřitelné!'],['¡Imparable!','Jsi nezastavitelná!']],
+ s10:[['¡Eres una máquina!','Jsi stroj!'],['¡Eres la mejor!','Jsi nejlepší!'],['¡Qué crack!','Ty jsi borec!']],
+ back:[['¡Muy bien, lo recuerdas!','Super, pamatuješ si to!'],['¡Ahora sí!','Teď už jo!'],['¡Lo tienes!','Máš to!']],
+ calm:[['Tranquila, ¡poco a poco!','V klidu, krok za krokem!'],['¡No pasa nada! Sigue.','Nic se neděje, pokračuj.'],['Equivocarse es aprender.','Chybami se člověk učí.']],
+ half:[['¡Ya vas por la mitad!','Už jsi v půlce!'],['¡La mitad hecha, venga!','Půlka hotová, do toho!']],
+ done:[['¡Lo has conseguido!','Zvládla jsi to!'],['¡Objetivo cumplido!','Cíl splněn!'],['¡Hoy lo has hecho genial!','Dneska ti to šlo skvěle!']],
+ ret:[['¡Qué bien verte otra vez!','Ráda tě zase vidím!'],['¡Has vuelto! ¡Vamos!','Jsi zpátky! Jdeme na to!']]};
+let cheerOn=lsGet('cheerOn','1')==='1',cheerT=0,runOk=0,runBad=0;const cheerLast={};
+$('cheerOn').checked=cheerOn;$('cheerOn').onchange=()=>{cheerOn=$('cheerOn').checked;lsSet('cheerOn',cheerOn?'1':'0')};
+function cheer(kind){if(!cheerOn)return;const pool=CHEERS[kind];let k=Math.random()*pool.length|0;if(pool.length>1&&k===cheerLast[kind])k=(k+1)%pool.length;cheerLast[kind]=k;
+ const c=$('cheer');c.replaceChildren(el('b',pool[k][0]),el('span',pool[k][1]));c.classList.add('on');clearTimeout(cheerT);cheerT=setTimeout(()=>c.classList.remove('on'),2800)}
+function answer(ok,w){const pk=st.prog[keyOf(w)],wasMiss=!!(pk&&pk.miss);if(ok)good++;else missed.push(w);record(w,ok);
+ let kind=null;
+ if(ok){runBad=0;runOk++;if(wasMiss)kind='back';else if(runOk%10===0)kind='s10';else if(runOk===5)kind='s5';else if(runOk===3)kind='s3'}
+ else{runOk=0;runBad++;if(runBad===3)kind='calm'}
+ const dy=session==='daily'?st.days[$('deck').value]:null;
+ if(dy&&dy.ids.length>=4&&dy.ids.includes(keyOf(w))){const n=dy.done.length,t=dy.ids.length;if(n===t)kind='done';else if(n===Math.ceil(t/2))kind='half'}
+ if(kind)cheer(kind)}
 function next(){i++;render()}
 function renderMini(){const l=(st.log||{})[todayStr()]||{p:0,g:0},tot=Object.values(all()).reduce((a,d)=>a+d.length,0);
  const m=$('mini');m.replaceChildren();const it=(t,n)=>{const e=el('span',t+': ');e.append(el('b',String(n)));m.append(e)};
@@ -376,7 +417,7 @@ function render(){
  const s=$('stage');s.replaceChildren();
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
  document.querySelectorAll('#sess button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===session));
- const dy=session==='daily'?st.days[$('deck').value]:null;
+ const dname=$('deck').value,dy=session==='daily'?(i>=queue.length&&all()[dname]?dayFor(dname,all()[dname]):st.days[dname]):null;
  if(loadFailed&&!Object.keys(all()).length){s.append(el('div','Slovíčka se nepodařilo načíst. Zkus stránku znovu otevřít.','notice'));return}
  $('count').textContent=dy?'Dnes: '+dy.done.length+' / '+dy.ids.length:Math.min(i+1,queue.length)+' / '+queue.length;
  $('score').textContent='Umím: '+good+' · K opakování: '+missed.length;
@@ -387,6 +428,7 @@ function render(){
   else box.append(el('div',missed.length?'Kolo hotové':'¡Perfecto!','word'),el('div',good+' z '+queue.length+' správně'));
   s.append(box);
   if(dy&&dy.done.length>=dy.ids.length&&dy.ids.length){const c=el('button','Pokračovat dalšími '+st.goal,'primary');c.onclick=()=>{dy.extra=(dy.extra||0)+st.goal;saveSt();start()};s.append(c)}
+  else if(dy&&dy.ids.length>dy.done.length){const c=el('button','Pokračovat (zbývá '+(dy.ids.length-dy.done.length)+')','primary');c.onclick=()=>start();s.append(c)}
   if(missed.length){const m=[...missed],b=el('button','Opakovat jen chyby ('+m.length+')',dy?'':'primary');b.onclick=()=>start(m);s.append(b)}
   const r=el('button',dy?'Volné procvičování':'Celou sadu znovu');r.onclick=dy?()=>{session='free';start()}:()=>start();s.append(r);return}
  const w=queue[i];
@@ -606,9 +648,10 @@ try{if(window.supabase){sb=supabase.createClient(SB_URL,SB_KEY);
  sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')recovery=true;setTimeout(()=>onUser(s&&s.user),0)})}}catch(e){sb=null}
 if(!sb)renderAuth(null);
 fetch('slovicka.json').then(r=>{if(!r.ok)throw new Error('http');return r.json()}).then(rows=>{
- base[BASE_NAME]=rows.map(r=>[r.es,r.cs,{ex:r.ex,exCs:r.exCs,l:r.l,note:r.note||''}]);
+ base[BASE_NAME]=rows.map(r=>[r.es,r.cs,{ex:r.ex,exCs:r.exCs,l:r.l,note:r.note||'',pr:r.pr||''}]);
  buildVerbs(rows);fillDecks(BASE_NAME);start();renderConj();
+ try{const t=todayStr(),past=Object.keys(st.log||{}).filter(d=>d<t).sort().pop();if(past&&lsGet('retShown','')!==t&&(new Date(t)-new Date(past))/864e5>=3){lsSet('retShown',t);setTimeout(()=>cheer('ret'),600)}}catch(e){}
 }).catch(()=>{loadFailed=true;fillDecks();start();renderConj()});
 </script>
-</body>
-</html>
+
+</body></html>

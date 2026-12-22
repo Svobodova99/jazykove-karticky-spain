@@ -1,12 +1,5 @@
-<!doctype html>
-<html lang="cs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<!doctype html><html lang="cs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Anglická slovíčka</title>
-
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600&display=swap">
 <style>
 /* layout: jeden sloupec, záložky (Slovíčka, Slovesa, Seznam, Pokrok), velká kartička uprostřed, přidávání vlastních sad dole */
@@ -114,8 +107,6 @@ textarea,#name,#file{width:100%}
 .back:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
 <main>
 <a class="back" href="./">← Jazykové kartičky</a>
 <h1><span>Let’s go!</span> Slovíčka</h1>
@@ -378,7 +369,7 @@ function render(){
  const s=$('stage');s.replaceChildren();
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
  document.querySelectorAll('#sess button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===session));
- const dy=session==='daily'?st.days[$('deck').value]:null;
+ const dname=$('deck').value,dy=session==='daily'?(i>=queue.length&&all()[dname]?dayFor(dname,all()[dname]):st.days[dname]):null;
  if(loadFailed&&!Object.keys(all()).length){s.append(el('div','Slovíčka se nepodařilo načíst. Zkus stránku znovu otevřít.','notice'));return}
  $('count').textContent=dy?'Dnes: '+dy.done.length+' / '+dy.ids.length:Math.min(i+1,queue.length)+' / '+queue.length;
  $('score').textContent='Umím: '+good+' · K opakování: '+missed.length;
@@ -389,6 +380,7 @@ function render(){
   else box.append(el('div',missed.length?'Kolo hotové':'Perfect!','word'),el('div',good+' z '+queue.length+' správně'));
   s.append(box);
   if(dy&&dy.done.length>=dy.ids.length&&dy.ids.length){const c=el('button','Pokračovat dalšími '+st.goal,'primary');c.onclick=()=>{dy.extra=(dy.extra||0)+st.goal;saveSt();start()};s.append(c)}
+  else if(dy&&dy.ids.length>dy.done.length){const c=el('button','Pokračovat (zbývá '+(dy.ids.length-dy.done.length)+')','primary');c.onclick=()=>start();s.append(c)}
   if(missed.length){const m=[...missed],b=el('button','Opakovat jen chyby ('+m.length+')',dy?'':'primary');b.onclick=()=>start(m);s.append(b)}
   const r=el('button',dy?'Volné procvičování':'Celou sadu znovu');r.onclick=dy?()=>{session='free';start()}:()=>start();s.append(r);return}
  const w=queue[i];
@@ -610,5 +602,5 @@ fetch('slovicka-en.json').then(r=>{if(!r.ok)throw new Error('http');return r.jso
  buildVerbs(rows.verbs);fillDecks(BASE_NAME);start();renderConj();
 }).catch(()=>{loadFailed=true;fillDecks();start();renderConj()});
 </script>
-</body>
-</html>
+
+</body></html>
