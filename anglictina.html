@@ -3,10 +3,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600&display=swap">
 <style>
 /* layout: jeden sloupec, záložky (Slovíčka, Slovesa, Seznam, Pokrok), velká kartička uprostřed, přidávání vlastních sad dole */
-:root{--bg:#f3f5fb;--card:#fff;--fg:#14204a;--muted:#59638a;--line:#d5dbee;--accent:#2440b8;--on:#fff;--sun:#f2b21b;--ok:#17794a;--bad:#b3261e;--tint:#e6ebfb;--warm:#fff4d6;--gr:#e3f4ea;--grl:#2e9e62;--or:#fdeed9;--orl:#e08a1e;--rd:#fbe4e2;--rdl:#d2463c;
+:root{--bg:#fdf8f2;--card:#fff;--fg:#2b2622;--muted:#776c63;--line:#eee1d3;--accent:#d4560f;--on:#fff;--sun:#ff9a3c;--ok:#1f8a4c;--bad:#c2362b;--tint:#fdeee2;--warm:#fff1c7;--gr:#e4f4e8;--grl:#2e9e62;--or:#fdf0cc;--orl:#d9a21b;--rd:#fbe4e0;--rdl:#d2463c;
 --display:"Bricolage Grotesque",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1226;--card:#171e3b;--fg:#eef0fb;--muted:#9fa8cf;--line:#2c365f;--accent:#9db0ff;--on:#0d1226;--sun:#f2b21b;--ok:#5fd39a;--bad:#ff8f86;--tint:#212a52;--warm:#3a3116;--gr:#16362a;--grl:#5fd39a;--or:#3b2c14;--orl:#f2a54a;--rd:#3d1d22;--rdl:#ff8f86;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1226;--card:#171e3b;--fg:#eef0fb;--muted:#9fa8cf;--line:#2c365f;--accent:#9db0ff;--on:#0d1226;--sun:#f2b21b;--ok:#5fd39a;--bad:#ff8f86;--tint:#212a52;--warm:#3a3116;--gr:#16362a;--grl:#5fd39a;--or:#3b2c14;--orl:#f2a54a;--rd:#3d1d22;--rdl:#ff8f86;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1815;--card:#28221e;--fg:#f4ede6;--muted:#b3a79c;--line:#3e352e;--accent:#ff8a3d;--on:#1c1815;--sun:#ffa552;--ok:#5fd39a;--bad:#ff8f86;--tint:#3a2a1f;--warm:#3d3418;--gr:#17352a;--grl:#5fd39a;--or:#3b3214;--orl:#e8b93a;--rd:#3d1d22;--rdl:#ff8f86;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1815;--card:#28221e;--fg:#f4ede6;--muted:#b3a79c;--line:#3e352e;--accent:#ff8a3d;--on:#1c1815;--sun:#ffa552;--ok:#5fd39a;--bad:#ff8f86;--tint:#3a2a1f;--warm:#3d3418;--gr:#17352a;--grl:#5fd39a;--or:#3b3214;--orl:#e8b93a;--rd:#3d1d22;--rdl:#ff8f86;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:620px;margin:0 auto;padding-block:24px 40px;display:flex;flex-direction:column;gap:16px}
@@ -105,6 +105,7 @@ textarea,#name,#file{width:100%}
 .authbox .amsg.err{color:var(--bad)}
 .back{font-size:.9rem;color:var(--muted);text-decoration:none}
 .back:hover{color:var(--accent)}
+:root{accent-color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <main>
@@ -117,7 +118,7 @@ textarea,#name,#file{width:100%}
 
 <section id="p-words" class="panel" role="tabpanel" aria-labelledby="t-words">
 <div class="row" id="sess"><button data-s="daily">Denní cíl</button><button data-s="free">Volné procvičování</button></div>
-<label class="hint" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Cíl za den <input id="goal" type="number" min="1" max="100" inputmode="numeric" style="width:84px"> slovíček. Nejdřív chyby z minula (nejvýš polovina), zbytek nová slovíčka.</label>
+<label class="hint" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Cíl za den <input id="goal" type="number" min="1" max="100" inputmode="numeric" style="width:84px"> slovíček. Slovíčka k zopakování (co nevíš, vrátí se zítra, co víš, za 3, 7, 14 a 30 dní) a vždy aspoň čtvrtina nových.</label>
 <div id="sync" class="hint" role="status">Pokroky se zatím ukládají jen v tomto zařízení.</div>
 <div class="row"><select id="deck" aria-label="Sada slovíček"></select><select id="dir" aria-label="Směr zkoušení"><option value="cs" selected>česky → anglicky</option><option value="es">anglicky → česky</option></select></div>
 <div class="row" id="modes"><button data-m="cards">Kartičky</button><button data-m="quiz">Výběr</button><button data-m="write">Psaní</button></div>
@@ -254,14 +255,20 @@ try{const s=JSON.parse(localStorage.getItem('en_vstate'));if(s&&typeof s==='obje
 const saveSt=remote=>{if(!remote)scheduleSync();try{localStorage.setItem('en_vstate',JSON.stringify(st));return true}catch(e){return false}};
 const todayStr=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
 const keyFor=(d,w)=>(Object.hasOwn(base,d)?'en':d)+'|'+w[0]+'|'+w[1],keyOf=w=>keyFor($('deck').value,w);
+/* opakování s rozestupy: špatně = zítra, správně za 3, 7, 14, pak 30 dní */
+const IV=[1,3,7,14,30];
+const ivFor=sk=>IV[Math.min(Math.max(sk,0),IV.length-1)];
+const addDays=(d,n)=>{const [y,m,dd]=d.split('-').map(Number),x=new Date(y,m-1,dd+n),p=v=>String(v).padStart(2,'0');return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())};
+const dueOf=p=>p.due||addDays(p.last||todayStr(),p.miss?1:ivFor(streak(p)));
 function pickKeys(deck,n,exclude){
- const ex=new Set(exclude),P=st.prog,cands=deck.map(keyOf).filter(k=>!ex.has(k));
- const old=(x,y)=>(P[x].last||'').localeCompare(P[y].last||'');
- const miss=cands.filter(k=>P[k]&&P[k].miss).sort(old);
+ const ex=new Set(exclude),P=st.prog,t=todayStr(),cands=deck.map(keyOf).filter(k=>!ex.has(k));
+ const byDue=(x,y)=>dueOf(P[x]).localeCompare(dueOf(P[y]))||((P[y].miss?1:0)-(P[x].miss?1:0));
+ const due=cands.filter(k=>P[k]&&dueOf(P[k])<=t).sort(byDue);
  const fresh=shuffle(cands.filter(k=>!P[k]));
- const seen=cands.filter(k=>P[k]&&!P[k].miss).sort(old);
- const cap=Math.floor(n/2),out=miss.slice(0,cap);
- for(const k of [...fresh,...miss.slice(cap),...seen]){if(out.length>=n)break;out.push(k)}
+ const later=cands.filter(k=>P[k]&&dueOf(P[k])>t).sort(byDue);
+ /* aspoň 5 nových denně (z 20), když nějaká zbývají; zbytek opakování podle termínu */
+ const newMin=Math.min(fresh.length,Math.ceil(n/4)),out=due.slice(0,n-newMin);
+ for(const k of [...fresh,...due.slice(n-newMin),...later]){if(out.length>=n)break;out.push(k)}
  return out}
 function dayFor(name,d){
  const t=todayStr();let dy=st.days[name];
@@ -280,10 +287,10 @@ function greened(){logDay().g++;st.gc=(st.gc||0)+1;if(st.gc%10===0)confetti()}
 function record(w,ok){
  const k=keyOf(w),isNew=!st.prog[k],p=st.prog[k]||(st.prog[k]={n:0}),prev=isNew?0:streak(p);
  if(p.last!==todayStr())logDay().p++;
- p.n++;p.last=todayStr();p.miss=!ok;p.ps=prev;p.s=ok?prev+1:0;if(p.s===3)greened();
+ p.n++;p.last=todayStr();p.miss=!ok;p.ps=prev;p.s=ok?prev+1:0;p.due=addDays(p.last,ok?ivFor(p.s):1);if(p.s===3)greened();
  if(session==='daily'){const dy=st.days[$('deck').value];if(dy&&dy.ids.includes(k)&&!dy.done.includes(k))dy.done.push(k)}
  saveSt()}
-function setMiss(w,v){const p=st.prog[keyOf(w)];if(p){p.miss=v;if(!v){p.s=(p.ps||0)+1;if(p.s===3)greened()}saveSt();renderMini()}}
+function setMiss(w,v){const p=st.prog[keyOf(w)];if(p){p.miss=v;if(!v){p.s=(p.ps||0)+1;p.due=addDays(todayStr(),ivFor(p.s));if(p.s===3)greened()}saveSt();renderMini()}}
 /* úroveň: 0 neprocvičené, 1 červená, 2 oranžová, 3 zelená; starší záznamy bez počítadla: správně naposledy = 1× */
 function streak(p){return p.s!=null?p.s:(p.miss?0:1)}
 function level(p){if(!p)return 0;const s=streak(p);return s>=3?3:s>=1?2:1}
