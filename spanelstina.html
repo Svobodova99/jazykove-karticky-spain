@@ -37,6 +37,22 @@ button.face{color:var(--fg)}
 .pr b{color:var(--fg);font-weight:700}
 .prsec{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .prsec h2{font-size:1.15rem;margin:14px 0 2px}
+.frhead{font:800 1.5rem/1.15 var(--display);margin:0}
+.frhead span{display:block;font:400 .9rem/1.45 var(--body);color:var(--muted);margin-top:6px}
+.frrow{border-left:5px solid var(--line)}
+.frrow.l3{background:var(--gr);border-left-color:var(--grl)}.frrow.l2{background:var(--or);border-left-color:var(--orl)}.frrow.l1{background:var(--rd);border-left-color:var(--rdl)}
+.frgrp{display:flex;flex-direction:column;gap:6px}
+.frgrp h2{font:600 1.15rem/1.2 var(--display);margin:10px 0 0}
+.frgrp h2 span{display:block;font:400 .85rem var(--body);color:var(--muted)}
+.frrow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.frrow>div{flex:1;min-width:0}
+.frrow b{display:block;overflow-wrap:anywhere}
+.frrow span{color:var(--muted);font-size:.92rem}
+.frrow button{flex:none;padding:8px 12px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;align-content:flex-start}
+.tiles.ans{background:var(--tint);border-radius:12px;padding:10px;border:2px dashed var(--line)}
+.tiles button{padding:8px 12px;font-weight:600}
+.tiles button:disabled{opacity:.25}
 .prrule{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .prrule .rt{font-weight:700}
 .prrule .rd{color:var(--muted);font-size:.95rem;margin-bottom:6px}
@@ -67,7 +83,7 @@ textarea,#name,#file{width:100%}
 .lrow.l3{background:var(--gr);border-left-color:var(--grl)}.lrow.l2{background:var(--or);border-left-color:var(--orl)}.lrow.l1{background:var(--rd);border-left-color:var(--rdl)}
 .lnote{background:var(--warm);border-radius:6px;padding:0 6px;color:var(--fg)}
 #list{display:flex;flex-direction:column;gap:6px}
-[role=tablist]>*{flex-basis:70px;padding-inline:6px;font-size:.92rem}
+[role=tablist]>*{flex:1 0 auto;padding-inline:12px;font-size:.92rem;white-space:nowrap}
 #mini{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
 #mini b{color:var(--fg)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -125,7 +141,7 @@ textarea,#name,#file{width:100%}
 <a class="back" href="./">← Jazykové kartičky</a>
 <h1><span>¡Vamos!</span> Slovíčka</h1>
 <div id="auth" class="authbox"></div>
-<div class="row" role="tablist" aria-label="Část stránky"><button role="tab" id="t-words" aria-selected="true">Slovíčka</button><button role="tab" id="t-conj" aria-selected="false">Časování</button><button role="tab" id="t-pron" aria-selected="false">Výslovnost</button><button role="tab" id="t-list" aria-selected="false">Seznam</button><button role="tab" id="t-stats" aria-selected="false">Pokrok</button></div>
+<div class="row" role="tablist" aria-label="Část stránky"><button role="tab" id="t-words" aria-selected="true">Slovíčka</button><button role="tab" id="t-conj" aria-selected="false">Časování</button><button role="tab" id="t-fraze" aria-selected="false">Fráze Aventura 2</button><button role="tab" id="t-pron" aria-selected="false">Výslovnost</button><button role="tab" id="t-list" aria-selected="false">Seznam</button><button role="tab" id="t-stats" aria-selected="false">Pokrok</button></div>
 <div class="row" id="vbar" hidden><select id="voiceSel" aria-label="Hlas"></select><button id="slow" aria-pressed="false">Pomalu</button></div>
 <div id="vhint" class="hint" hidden>Ve tvém zařízení chybí hlas se španělskou výslovností ze Španělska. Na iPhonu ho přidáš v Nastavení → Zpřístupnění → Mluvený obsah → Hlasy → Španělština (Španělsko).</div>
 
@@ -169,6 +185,15 @@ textarea,#name,#file{width:100%}
 <p class="hint" id="since"></p>
 </section>
 
+<section id="p-fraze" class="panel" role="tabpanel" aria-labelledby="t-fraze" hidden>
+<h2 class="frhead"><span id="frh" style="display:inline;font:inherit;color:inherit;margin:0">Aventura 2 · Lekce 1</span><span>Fráze z části Comunicación. Vyber situaci a poskládej španělskou větu z dílků. Fráze se počítají do Pokroku a vracejí se podle toho, jak je umíš.</span></h2>
+<div class="row"><select id="frles" aria-label="Lekce"></select><select id="frsel" aria-label="Situace"></select></div>
+<button class="primary" id="frgo">Procvičit</button>
+<div class="meta"><span id="frcount"></span><span id="frscore"></span></div>
+<div id="frstage" style="display:flex;flex-direction:column;gap:10px"></div>
+<div id="frlist"></div>
+</section>
+
 <section id="p-pron" class="panel" role="tabpanel" aria-labelledby="t-pron" hidden>
 <p class="hint">Jak se španělština čte jinak než čeština. Výslovnost je česky přepsaná, VELKÁ písmena jsou přízvučná slabika a θ čti jako anglické th ve slově „think“. Klepnutím na slovíčko ho uslyšíš. Výslovnost najdeš i u každé kartičky po otočení a v Seznamu.</p>
 <div id="prules"></div>
@@ -180,7 +205,7 @@ textarea,#name,#file{width:100%}
 <div class="meta"><span id="ccount"></span><span id="cscore"></span></div>
 <div class="bar"><i id="cprog"></i></div>
 <section id="cstage" aria-live="polite" style="display:flex;flex-direction:column;gap:10px"></section>
-<p class="hint">Přítomný čas. Slovesa ze seznamu lekcí 1 až 10, zvratná mají zájmeno (me, te, se…). U zvratných stačí napsat i bez zájmena.</p>
+<p class="hint">Přítomný čas. Slovesa z Aventury 1 (lekce 1 až 10) a Aventury 2, zvratná mají zájmeno (me, te, se…). U zvratných stačí napsat i bez zájmena.</p>
 </section>
 </main>
 <div id="cheer" role="status" aria-live="polite"></div>
@@ -234,7 +259,7 @@ const stable=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v
 function onRemoteChange(){
  $('goal').value=st.goal;const cur=$('deck').value;fillDecks(cur);
  if(i>=queue.length)start();else{const dy=session==='daily'?st.days[cur]:null;if(dy){$('count').textContent='Dnes: '+dy.done.length+' / '+dy.ids.length;$('prog').style.width=(dy.ids.length?dy.done.length/dy.ids.length*100:0)+'%'}}
- if(!$('p-list').hidden)renderList();if(!$('p-stats').hidden)renderStats();renderMini()}
+ if(!$('p-list').hidden)renderList();if(!$('p-stats').hidden)renderStats();if(!$('p-fraze').hidden&&!frOn)renderFraze();renderMini()}
 const all=()=>Object.assign({},base,own);
 const canSpeak='speechSynthesis' in window;
 /* hlas: jen španělské hlasy ze Španělska (es-ES), volba a pomalé čtení se pamatují v prohlížeči */
@@ -263,8 +288,62 @@ const clean=t=>t.toLowerCase().replace(/\(.*?\)/g,'').replace(/[¿?¡!.]/g,'').r
 const plain=t=>clean(t).normalize('NFD').replace(/[̀-ͯ]/g,'');
 
 /* ---------- záložky ---------- */
-function tab(n){for(const k of ['words','conj','pron','list','stats']){$('p-'+k).hidden=k!==n;$('t-'+k).setAttribute('aria-selected',k===n)}if(n==='list')renderList();if(n==='stats')renderStats();if(n==='pron')renderPron();if(canSpeak)speechSynthesis.cancel()}
-$('t-words').onclick=()=>tab('words');$('t-conj').onclick=()=>tab('conj');$('t-list').onclick=()=>tab('list');$('t-stats').onclick=()=>tab('stats');$('t-pron').onclick=()=>tab('pron');
+function tab(n){for(const k of ['words','conj','fraze','pron','list','stats']){$('p-'+k).hidden=k!==n;$('t-'+k).setAttribute('aria-selected',k===n)}if(n==='list')renderList();if(n==='stats')renderStats();if(n==='pron')renderPron();if(n==='fraze')renderFraze();if(canSpeak)speechSynthesis.cancel()}
+$('t-words').onclick=()=>tab('words');$('t-conj').onclick=()=>tab('conj');$('t-list').onclick=()=>tab('list');$('t-stats').onclick=()=>tab('stats');$('t-pron').onclick=()=>tab('pron');$('t-fraze').onclick=()=>tab('fraze');
+/* ---------- fráze: seznam podle situací a skládání vět z dílků ---------- */
+const FRAZE=[["Rezervovat ubytování", "Reservar alojamiento", [["Quisiera reservar una habitación.", "Chtěl/a bych rezervovat pokoj."], ["¿Para cuántas personas?", "Pro kolik osob?"], ["Está completo.", "Je obsazeno."], ["¿A qué nombre?", "Na jaké jméno?"], ["¿Cómo prefiere pagar?", "Jak si přejete platit?"], ["Muchas gracias por todo.", "Děkuji moc za vše."]]], ["Požádat o laskavost a pomoc", "Pedir favores o ayuda", [["¿Podrías esperarme aquí?", "Mohl/a bys tu na mě počkat?"], ["¿Le importaría arreglarlo?", "Byl/a byste tak hodný/á a opravil/a to?"], ["Por supuesto, enseguida.", "Samozřejmě, hned to bude."]]], ["Dávat rady a doporučení", "Dar consejos y recomendaciones", [["Compruebe si el precio incluye todas las tasas.", "Ověřte si, jestli cena zahrnuje všechny poplatky."], ["No piense en el trabajo y disfrute de las vacaciones.", "Nemyslete na práci a užijte si prázdniny."]]], ["Rozumět cedulím a značkám", "Interpretar carteles", [["Prohibido fumar.", "Kouření zakázáno."], ["Uso obligatorio de luces.", "Povinné rozsvítit světla."]]]];
+let frq=[],fri=0,frgood=0,frOn=false;
+/* fráze po lekcích Aventury 2; další lekce se doplní sem (1 až 10) */
+const FRAZE_L={1:FRAZE};let frL=1;const frG=()=>FRAZE_L[frL]||[];
+const FR_N=Object.values(FRAZE_L).reduce((a,L)=>a+L.reduce((b,g)=>b+g[2].length,0),0),frKey=p=>'A2L'+(p.l||1)+'|'+p.es+'|'+p.cs;
+function frRecord(it,ok){const k=frKey(it),isNew=!st.prog[k],p=st.prog[k]||(st.prog[k]={n:0}),prev=isNew?0:streak(p);
+ if(p.last!==todayStr())logDay().p++;
+ p.n++;p.last=todayStr();p.miss=!ok;p.ps=prev;p.s=ok?prev+1:0;p.due=addDays(p.last,ok?ivFor(p.s):1);if(p.s===3)greened();saveSt();renderMini()}
+function frOrder(list){const P=st.prog,t=todayStr(),due=[],fresh=[],later=[];
+ for(const it of list){const p=P[frKey(it)];if(!p)fresh.push(it);else if(dueOf(p)<=t)due.push(it);else later.push(it)}
+ due.sort((a,b)=>dueOf(P[frKey(a)]).localeCompare(dueOf(P[frKey(b)])));return[...due,...shuffle(fresh),...later.sort((a,b)=>dueOf(P[frKey(a)]).localeCompare(dueOf(P[frKey(b)])))]}
+const frTok=t=>t.replace(/[¿?¡!.,]/g,'').split(/\s+/).filter(Boolean);
+const frNorm=t=>t.toLowerCase();
+function frItems(){const v=$('frsel').value;return frG().flatMap((g,gi)=>v==='all'||+v===gi?g[2].map(p=>({es:p[0],cs:p[1],g:g[0],l:frL})):[])}
+function frFillSel(){const G=frG();$('frsel').replaceChildren(new Option('Všechny situace ('+G.reduce((a,g)=>a+g[2].length,0)+')','all'),...G.map((g,i)=>new Option(g[0]+' ('+g[2].length+')',i)));$('frh').textContent='Aventura 2 · Lekce '+frL}
+function renderFraze(){
+ if(!$('frles').options.length){for(let i=1;i<=10;i++){const o=new Option('Lekce '+i+(FRAZE_L[i]?'':' (zatím prázdná)'),i);o.disabled=!FRAZE_L[i];$('frles').append(o)}$('frles').value=frL;frFillSel()}
+ const L=$('frlist');L.replaceChildren();
+ if(frOn){L.hidden=true;return}L.hidden=false;$('frstage').replaceChildren();{const its=frItems(),t=todayStr();const d=its.filter(it=>{const p=st.prog[frKey(it)];return !p||dueOf(p)<=t}).length;$('frcount').textContent='K procvičení: '+d+' z '+its.length;$('frscore').textContent='Umím: '+its.filter(it=>level(st.prog[frKey(it)])===3).length}
+ const v=$('frsel').value;
+ frG().forEach((g,gi)=>{if(v!=='all'&&+v!==gi)return;const box=el('div',null,'frgrp'),h=el('h2',g[0]);h.append(el('span',g[1]));box.append(h);
+  for(const p of g[2]){const lv=level(st.prog[frKey({es:p[0],cs:p[1],l:frL})]),r=el('div',null,'frrow'+(lv?' l'+lv:'')),t=el('div');t.append(el('b',p[0]),el('span',p[1]));r.append(t);
+   if(canSpeak){const b=el('button','Přehrát');b.onclick=()=>speak(p[0]);r.append(b)}box.append(r)}
+  L.append(box)})}
+function frStart(){frq=frOrder(frItems());fri=0;frgood=0;frOn=true;renderFraze();frRender()}
+function frRender(){
+ const s=$('frstage');s.replaceChildren();
+ $('frcount').textContent=Math.min(fri+1,frq.length)+' / '+frq.length;$('frscore').textContent='Správně: '+frgood;
+ if(fri>=frq.length){const box=el('div',null,'face short');box.append(el('div',frgood===frq.length?'¡Perfecto!':'Hotovo','word'),el('div',frgood+' z '+frq.length+' správně'));
+  const a=el('button','Znovu','primary');a.onclick=frStart;const b=el('button','Zpět na seznam');b.onclick=()=>{frOn=false;renderFraze()};s.append(box,a,b);return}
+ const it=frq[fri],target=frTok(it.es),face=el('div',null,'face short');face.append(el('div',it.cs,'word'),el('div','A2: lekce '+it.l+' · '+it.g,'hint'));
+ const ans=el('div',null,'tiles ans'),pool=el('div',null,'tiles'),fb=el('div',null,'fb'),picked=[];
+ ans.setAttribute('aria-label','Tvoje věta');
+ let order=shuffle(target.map((w,i)=>i));if(target.length>1&&order.every((x,i)=>x===i))order.reverse();
+ const poolBtns=order.map(i=>{const b=el('button',frNorm(target[i]));b.type='button';b.onclick=()=>{if(done)return;picked.push({i,b});b.disabled=true;draw()};return b});
+ pool.append(...poolBtns);
+ let done=false;
+ const draw=()=>{ans.replaceChildren(...picked.map((p,k)=>{const x=el('button',frNorm(target[p.i]));x.type='button';x.onclick=()=>{if(done)return;picked.splice(k,1);p.b.disabled=false;draw()};return x}));go.disabled=picked.length!==target.length};
+ const row=el('div',null,'row'),go=el('button','Zkontrolovat','primary'),clr=el('button','Vymazat');go.disabled=true;
+ clr.onclick=()=>{if(done)return;picked.splice(0).forEach(p=>p.b.disabled=false);draw()};
+ go.onclick=()=>{done=true;go.disabled=true;clr.disabled=true;
+  const ok=picked.map(p=>frNorm(target[p.i])).join(' ')===target.map(frNorm).join(' ');if(ok)frgood++;frRecord(it,ok);
+  fb.textContent=ok?'Správně!':'Správně je: '+it.es;fb.style.color=ok?'var(--ok)':'var(--bad)';ans.className='tiles ans '+(ok?'right':'wrong');
+  $('frscore').textContent='Správně: '+frgood;if(ok&&typeof cheer==='function'){try{cheer(Object.keys(CHEERS)[0])}catch(e){}}
+  const n=el('button','Další','primary');n.onclick=()=>{fri++;frRender()};row.replaceChildren(n);
+  if(canSpeak){const sp=el('button','Přehrát větu');sp.onclick=()=>speak(it.es);row.append(sp);speak(it.es)}n.focus()};
+ row.append(go,clr);
+ const end=el('button','Ukončit procvičování');end.onclick=()=>{frOn=false;renderFraze()};
+ s.append(face,ans,pool,row,fb,end)}
+$('frles').onchange=()=>{frL=+$('frles').value;frOn=false;frFillSel();renderFraze()};
+$('frsel').onchange=()=>{if(frOn)frStart();else renderFraze()};
+$('frgo').onclick=frStart;
+
 
 /* ---------- slovíčka ---------- */
 let mode='cards',queue=[],missed=[],i=0,good=0,session='daily';
@@ -323,7 +402,7 @@ function renderList(){
  lshown=items.filter(x=>(lfilter==='all'||x.lv===lfilter)&&(!q||plainN(x.w[0]).includes(q)||plainN(x.w[1]).includes(q)));
  const f=document.createDocumentFragment();
  for(const {w,lv} of lshown){const r=el('div',null,'lrow'+(lv?' l'+lv:''));r.append(el('div',w[0],'es'),el('div',w[1],'cs'));
-  const x=w[2]||{},sub=el('div',null,'sub');if(x.pr)sub.append(prEl('span',x.pr));if(x.l)sub.append(el('span','Lekce '+x.l));if(x.note)sub.append(el('span','Ověř: '+x.note,'lnote'));if(sub.childNodes.length)r.append(sub);f.append(r)}
+  const x=w[2]||{},sub=el('div',null,'sub');if(x.pr)sub.append(prEl('span',x.pr));if(x.l)sub.append(el('span',(x.src?x.src+': lekce ':'Lekce ')+x.l));if(x.note)sub.append(el('span','Ověř: '+x.note,'lnote'));if(sub.childNodes.length)r.append(sub);f.append(r)}
  $('list').replaceChildren(f);if(!lshown.length)$('list').append(el('div','Nic tu není.','hint'));
  $('lgo').textContent='Procvičit '+(lshown.length===items.length?'celou sadu':'tyto')+' ('+lshown.length+')';$('lgo').disabled=!lshown.length}
 $('ldeck').onchange=renderList;$('lq').oninput=renderList;
@@ -345,7 +424,7 @@ function renderPron(){const box=$('prules');if(box.childNodes.length)return;
   box.append(s)}}
 function exBox(w,tag){const x=w[2];if(!x)return null;const b=el(tag,null,'ex');
  if(x.ex){b.append(el(tag,x.ex,'exes'),el(tag,x.exCs,'excs'))}
- if(x.l)b.append(el(tag,'Lekce '+x.l,'hint'));
+ if(x.l)b.append(el(tag,(x.src?x.src+': lekce ':'Lekce ')+x.l,'hint'));
  if(x.pr)b.append(prEl(tag,x.pr));
  if(x.note)b.append(el(tag,'Ověř: '+x.note,'note'));
  return b.childNodes.length?b:null}
@@ -371,7 +450,7 @@ function answer(ok,w){const pk=st.prog[keyOf(w)],wasMiss=!!(pk&&pk.miss);if(ok)g
  if(dy&&dy.ids.length>=4&&dy.ids.includes(keyOf(w))){const n=dy.done.length,t=dy.ids.length;if(n===t)kind='done';else if(n===Math.ceil(t/2))kind='half'}
  if(kind)cheer(kind)}
 function next(){i++;render()}
-function renderMini(){const l=(st.log||{})[todayStr()]||{p:0,g:0},tot=Object.values(all()).reduce((a,d)=>a+d.length,0);
+function renderMini(){const l=(st.log||{})[todayStr()]||{p:0,g:0},tot=Object.values(all()).reduce((a,d)=>a+d.length,0)+FR_N;
  const m=$('mini');m.replaceChildren();const it=(t,n)=>{const e=el('span',t+': ');e.append(el('b',String(n)));m.append(e)};
  it('Dnes naučeno',l.g);it('Dnes procvičeno',l.p);it('Umím celkem',knownCount()+' z '+tot)}
 function sumLog(from){let p=0,g=0;for(const [d,x] of Object.entries(st.log||{}))if(d>=from){p+=x.p||0;g+=x.g||0}return{p,g}}
@@ -381,7 +460,7 @@ const cap=t=>t[0].toUpperCase()+t.slice(1),dm=d=>d.getDate()+'.'+(d.getMonth()+1
 let sview='week',soff=0;
 function renderStats(){
  const now=new Date(),tday=todayStr(),L=st.log||{},lg=d=>L[ds(d)]||{p:0,g:0};
- const tot=Object.values(all()).reduce((a,d)=>a+d.length,0),k=knownCount();
+ const tot=Object.values(all()).reduce((a,d)=>a+d.length,0)+FR_N,k=knownCount();
  $('tot').textContent=k+' z '+tot;$('totbar').style.width=(tot?k/tot*100:0)+'%';
  document.querySelectorAll('#sview button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sview));
  $('stoday').hidden=soff===0;
@@ -654,9 +733,10 @@ async function onUser(user){
 try{if(window.supabase){sb=supabase.createClient(SB_URL,SB_KEY);
  sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')recovery=true;setTimeout(()=>onUser(s&&s.user),0)})}}catch(e){sb=null}
 if(!sb)renderAuth(null);
-fetch('slovicka.json').then(r=>{if(!r.ok)throw new Error('http');return r.json()}).then(rows=>{
- base[BASE_NAME]=rows.map(r=>[r.es,r.cs,{ex:r.ex,exCs:r.exCs,l:r.l,note:r.note||'',pr:r.pr||''}]);
- buildVerbs(rows);fillDecks(BASE_NAME);start();renderConj();
+Promise.all([fetch('slovicka.json').then(r=>{if(!r.ok)throw new Error('http');return r.json()}),fetch('slovicka-a2.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([rows,rows2])=>{
+ const mk=r=>[r.es,r.cs,{ex:r.ex,exCs:r.exCs,l:r.l,note:r.note||'',pr:r.pr||'',src:r.src||''}];
+ base[BASE_NAME]=rows.map(mk);if(rows2.length)base['Aventura 2']=rows2.map(mk);
+ buildVerbs(rows.concat(rows2));fillDecks(BASE_NAME);start();renderConj();
  try{const t=todayStr(),past=Object.keys(st.log||{}).filter(d=>d<t).sort().pop();if(past&&lsGet('retShown','')!==t&&(new Date(t)-new Date(past))/864e5>=3){lsSet('retShown',t);setTimeout(()=>cheer('ret'),600)}}catch(e){}
 }).catch(()=>{loadFailed=true;fillDecks();start();renderConj()});
 </script>
